@@ -1,0 +1,55 @@
+
+**** 04/29/22 08:18:37 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-time"  [ e:\habib\year1 projects\eca project\power_supply_final-pspicefiles\schematic1\time.sim ] 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "time.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\Users\ABC\AppData\Roaming\SPB_Data\cdssetup\OrCAD_PSpice\17.2.0\PSpice.ini file:
+.lib "nomd.lib" 
+
+*Analysis directives: 
+.AC LIN 5 50 50
+-------------$
+ERROR(ORPSIM-16103): Invalid value
+.STEP LIN PARAM OHM 0.1 1 0.1 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source POWER_SUPPLY_FINAL
+X_U1         N00786 N00202 0 LM7905C
+C_C1         0 N00202  1u  TC=0,0 
+X_U2         N01210 N00184 0 N00786 N00184 LM741
+X_R1         0 N01210 N00202 POT PARAMS: SET={OHM} VALUE=10k
+V_V1         N00289 0  
++SIN 0 230 50 0 0 0
+X_U4         N00567 N00786 N00576 N007563 2KBP04M_3N256
+C_C2         0 N00786  1u  TC=0,0 
+C_C3         0 N00786  470u  TC=0,0 
+C_C4         0 N007563  470u  TC=0,0 
+X_TX2         N00289 0 N00567 0 N00576 XFRM_LIN/CT-SEC PARAMS: 
++  LP_VALUE=18.37MH LS1_VALUE=0.1MH LS2_VALUE=0.1MH COUPLING=.99 RP_VALUE=0.1
++  RS_VALUE=0.1
+X_U5         N00786 N00202 0 LM7905C
+.PARAM  ohm=1
+
+**** RESUMING time.cir ****
+.END
+

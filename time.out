@@ -1,0 +1,315 @@
+
+**** 04/29/22 08:43:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-time"  [ e:\habib\year1 projects\eca project\power_supply_final-pspicefiles\schematic1\time.sim ] 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "time.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\Users\ABC\AppData\Roaming\SPB_Data\cdssetup\OrCAD_PSpice\17.2.0\PSpice.ini file:
+.lib "nomd.lib" 
+
+*Analysis directives: 
+.TRAN  0 1s 0 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source POWER_SUPPLY_FINAL
+X_U1         N00786 N00202 0 LM7905C
+C_C1         0 N00202  1u  TC=0,0 
+X_U2         N01210 N00184 0 N00786 N00184 LM741
+X_R1         0 N01210 N00202 POT PARAMS: SET={OHM} VALUE=10k
+V_V1         N00289 0  
++SIN 0 230 50 0 0 0
+X_U4         N00567 N00786 N00576 N007563 2KBP04M_3N256
+C_C2         0 N00786  1u  TC=0,0 
+C_C3         0 N00786  470u  TC=0,0 
+C_C4         0 N007563  470u  TC=0,0 
+X_TX2         N00289 0 N00567 0 N00576 XFRM_LIN/CT-SEC PARAMS: 
++  LP_VALUE=18.37MH LS1_VALUE=0.1MH LS2_VALUE=0.1MH COUPLING=.99 RP_VALUE=0.1
++  RS_VALUE=0.1
+X_U5         N00786 N00202 0 LM7905C
+.PARAM  ohm=1
+
+**** RESUMING time.cir ****
+.END
+
+**** 04/29/22 08:43:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-time"  [ e:\habib\year1 projects\eca project\power_supply_final-pspicefiles\schematic1\time.sim ] 
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U4.Dx         X_U1.x1.Dlim    X_U1.x1.Dz      X_U2.x_lm741.dx 
+          IS    4.111800E-12   10.000000E-15   50.000000E-15  800.000000E-18 
+           N     .62179                                                      
+         ISR  265.960000E-06                                                 
+          NR    4.995                                                        
+         IKF  193                                                            
+          BV  400                               7.11                         
+         IBV  100.000000E-06                   50.000000E-09                 
+          RS     .030673                        3               1            
+          TT    5.000000E-09                                                 
+         CJO    1.000000E-12                                                 
+          VJ     .75             .7                                          
+           M     .3333                                                       
+
+
+               X_U2.x_lm741.dy X_U5.x1.Dlim    X_U5.x1.Dz      
+          IS  800.000000E-18   10.000000E-15   50.000000E-15 
+          BV                                    7.11         
+         IBV                                   50.000000E-09 
+          RS    1.000000E-03                    3            
+         CJO   10.000000E-12                                 
+          VJ                     .7                          
+
+
+**** 04/29/22 08:43:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-time"  [ e:\habib\year1 projects\eca project\power_supply_final-pspicefiles\schematic1\time.sim ] 
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1.x1.Npn1    X_U1.x1.Pnp1    X_U2.x_lm741.qx X_U5.x1.Npn1    
+               NPN             PNP             NPN             NPN             
+       LEVEL    1               1               1               1            
+          IS   10.000000E-15   10.000000E-15  800.000000E-18   10.000000E-15 
+          BF   50             250              93.75           50            
+          NF    1               1               1               1            
+          BR    1               1               1               1            
+          NR    1               1               1               1            
+         ISS    0               0               0               0            
+          RE    0               0               0               0            
+          RC    0               0               0               0            
+         CJE    0               0               0               0            
+         VJE     .75             .75             .75             .75         
+         CJC    0               0               0               0            
+         VJC     .75             .75             .75             .75         
+         MJC     .33             .33             .33             .33         
+        XCJC    1               1               1               1            
+         CJS    0               0               0               0            
+         VJS     .75             .75             .75             .75         
+          KF    0               0               0               0            
+          AF    1               1               1               1            
+          CN    2.42            2.2             2.42            2.42         
+           D     .87             .52             .87             .87         
+
+
+               X_U5.x1.Pnp1    
+               PNP             
+       LEVEL    1            
+          IS   10.000000E-15 
+          BF  250            
+          NF    1            
+          BR    1            
+          NR    1            
+         ISS    0            
+          RE    0            
+          RC    0            
+         CJE    0            
+         VJE     .75         
+         CJC    0            
+         VJC     .75         
+         MJC     .33         
+        XCJC    1            
+         CJS    0            
+         VJS     .75         
+          KF    0            
+          AF    1            
+          CN    2.2          
+           D     .52         
+
+
+**** 04/29/22 08:43:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-time"  [ e:\habib\year1 projects\eca project\power_supply_final-pspicefiles\schematic1\time.sim ] 
+
+
+ ****     Resistor MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1.x1.Rbg1    X_U5.x1.Rbg1    
+           R    1               1            
+         TC1   81.300000E-06   81.300000E-06 
+
+
+**** 04/29/22 08:43:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-time"  [ e:\habib\year1 projects\eca project\power_supply_final-pspicefiles\schematic1\time.sim ] 
+
+
+ ****     Voltage Controlled Switch MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1.x1.Sbg1    X_U5.x1.Sbg1    
+         RON    1               1            
+        ROFF    1.000000E+06    1.000000E+06 
+         VON    3.7             3.7          
+        VOFF    3               3            
+
+
+**** 04/29/22 08:43:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-time"  [ e:\habib\year1 projects\eca project\power_supply_final-pspicefiles\schematic1\time.sim ] 
+
+
+ ****     INITIAL TRANSIENT SOLUTION       TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(N00184)    -.1833 (N00202)-370.6E-09 (N00289)    0.0000 (N00567)-15.26E-06     
+
+(N00576)-15.26E-06 (N00786)    -.4740 (N01210)-159.3E-12 (N007563)-15.26E-06    
+
+(X_TX2.2)    0.0000                   (X_TX2.7)    0.0000                       
+
+(X_TX2.8)    0.0000                   (X_TX2.9) 86.26E-18                       
+
+(X_TX2.10) 204.2E-18                  (X_U1.x1.4)    -.2368                     
+
+(X_U1.x1.5)    -.2366                 (X_U1.x1.6)    -.4739                     
+
+(X_U1.x1.7)    -.4739                 (X_U1.x1.8)-370.6E-09                     
+
+(X_U1.x1.9)-370.6E-09                 (X_U5.x1.4)    -.2368                     
+
+(X_U5.x1.5)    -.2366                 (X_U5.x1.6)    -.4739                     
+
+(X_U5.x1.7)    -.4739                 (X_U5.x1.8)-370.6E-09                     
+
+(X_U5.x1.9)-370.6E-09                 (X_U1.x1.50)    -.4394                    
+
+(X_U1.x1.51)    -.4394                (X_U1.x1.52)     .1840                    
+
+(X_U1.x1.53)    -.1740                (X_U1.x1.54)    -.2362                    
+
+(X_U5.x1.50)    -.4394                (X_U5.x1.51)    -.4394                    
+
+(X_U5.x1.52)     .1840                (X_U5.x1.53)    -.1740                    
+
+(X_U5.x1.54)    -.2362                (X_U1.x1.100)   -7.4000                   
+
+(X_U1.x1.101)-402.0E-06               (X_U1.x1.102)    -.4740                   
+
+(X_U1.x1.105)    -.9039               (X_U1.x1.106)    -.2371                   
+
+(X_U1.x1.107)   -1.0000               (X_U1.x1.108)     .5260                   
+
+(X_U1.x1.200) 1660.0000               (X_U5.x1.100)   -7.4000                   
+
+(X_U5.x1.101)-402.0E-06               (X_U5.x1.102)    -.4740                   
+
+(X_U5.x1.105)    -.9039               (X_U5.x1.106)    -.2371                   
+
+(X_U5.x1.107)   -1.0000               (X_U5.x1.108)     .5260                   
+
+(X_U5.x1.200) 1660.0000               (X_U1.x1.Imon)-370.6E-09                  
+
+(X_U5.x1.Imon)-370.6E-09              (X_U2.x_lm741.6)   -1.4899                
+
+(X_U2.x_lm741.7)    1.8470            (X_U2.x_lm741.8)    1.8470                
+
+(X_U2.x_lm741.9)    0.0000            (X_U2.x_lm741.10)    -.6394               
+
+(X_U2.x_lm741.11)-192.7E-06           (X_U2.x_lm741.12)    -.0792               
+
+(X_U2.x_lm741.13)    -.6393           (X_U2.x_lm741.14)    -.6117               
+
+(X_U2.x_lm741.53)   -1.0000           (X_U2.x_lm741.54)     .5260               
+
+(X_U2.x_lm741.90)   40.6050           (X_U2.x_lm741.91)   40.0000               
+
+(X_U2.x_lm741.92)  -40.0000           (X_U2.x_lm741.99)    -.2370           
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1         0.000E+00
+    X_U1.x1.Vbg   7.400E-06
+    X_U1.x1.Vgainf  -1.660E+03
+    X_U1.x1.Vl1  -6.522E-02
+    X_U1.x1.Vl2  -6.456E-02
+    X_U1.x1.Vmon  -1.852E-11
+    X_U1.x1.Veset  -1.034E-07
+    X_U2.x_lm741.vb  -1.490E-05
+    X_U2.x_lm741.vc  -4.126E-02
+    X_U2.x_lm741.ve  -6.521E-04
+    X_U2.x_lm741.vlim   4.061E-02
+    X_U2.x_lm741.vlp   1.174E-05
+    X_U2.x_lm741.vln  -8.061E-11
+    X_U5.x1.Vbg   7.400E-06
+    X_U5.x1.Vgainf  -1.660E+03
+    X_U5.x1.Vl1  -6.522E-02
+    X_U5.x1.Vl2  -6.456E-02
+    X_U5.x1.Vmon  -1.852E-11
+    X_U5.x1.Veset  -1.034E-07
+
+    TOTAL POWER DISSIPATION   5.51E+06  WATTS
+
+
+
+          JOB CONCLUDED
+
+**** 04/29/22 08:43:21 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-time"  [ e:\habib\year1 projects\eca project\power_supply_final-pspicefiles\schematic1\time.sim ] 
+
+
+ ****     JOB STATISTICS SUMMARY
+
+
+******************************************************************************
+
+
+
+  Total job time (using Solver 1)   =         .69
+
